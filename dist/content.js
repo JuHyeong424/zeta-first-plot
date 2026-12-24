@@ -1222,7 +1222,8 @@
   }
   function renderDo(card, nav) {
     if (card.requirement === "opening" && !progress.checks.opening && !readField("message")) return goTo(progress.card - 1);
-    const isDone = () => card.requirement ? Boolean(progress.checks[card.requirement]) : true;
+    const isUnsent = () => card.requirement === "opening" && readField("message") !== "";
+    const isDone = () => card.requirement ? Boolean(progress.checks[card.requirement]) && !isUnsent() : true;
     const status = h("div", { className: "status", role: "status" });
     const boxes = (card.confirms ?? []).map(() => h("input", { type: "checkbox", onchange: () => refresh() }));
     const next = button("main", "", () => nav.next());
