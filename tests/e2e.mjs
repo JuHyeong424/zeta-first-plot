@@ -153,6 +153,7 @@ await test('등록한 장면이 있어도 새로 쓴 글은 등록해야 완료�
   await page.locator('.roadmap button').nth(2).click();
   await page.getByLabel('첫 장면').fill('눈 내리는 역이다.');
   await click('다음');
+  await title('화살표를 눌러 등록해 주세요');
   await page.locator('#send').click();
   await page.getByText('✓ 완료했어요').waitFor();
   await click('이전');
