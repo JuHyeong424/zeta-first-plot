@@ -473,7 +473,9 @@ function renderDo(card: Omit<DoCard, 'step'>, nav: Nav) {
   // 등록하지 않은 장면은 새로고침하면 사라지므로 쓰는 단계로 돌려보낸다.
   if (card.requirement === 'opening' && !progress.checks.opening && !readField('message')) return goTo(progress.card - 1);
 
-  const isDone = () => (card.requirement ? Boolean(progress.checks[card.requirement]) : true);
+  // 이미 등록한 장면이 있어도, 새로 쓴 글이 입력 칸에 남아 있으면 아직 등록하지 않은 것이다.
+  const isUnsent = () => card.requirement === 'opening' && readField('message') !== '';
+  const isDone = () => (card.requirement ? Boolean(progress.checks[card.requirement]) && !isUnsent() : true);
   const status = h('div', { className: 'status', role: 'status' });
   const boxes = (card.confirms ?? []).map(() => h('input', { type: 'checkbox', onchange: () => refresh() }));
   const next = button('main', '', () => nav.next());

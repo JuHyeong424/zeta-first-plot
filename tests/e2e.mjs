@@ -147,6 +147,25 @@ await test('등록하지 않은 장면이 사라지면 쓰는 단계로 돌아�
   await title('어떤 장면에서 시작하나요?');
 });
 
+await test('등록한 장면이 있어도 새로 쓴 글은 등록해야 완료로 바뀐다', async () => {
+  const { page, click, title } = await open('second-scene');
+  await click('처음이에요');
+  await page.locator('.roadmap button').nth(2).click();
+  await page.getByLabel('첫 장면').fill('눈 내리는 역이다.');
+  await click('다음');
+  await page.locator('#send').click();
+  await page.getByText('✓ 완료했어요').waitFor();
+  await click('이전');
+  await title('어떤 장면에서 시작하나요?');
+  await page.getByLabel('첫 장면').fill('기차가 멈춘다.');
+  await click('다음');
+  await title('화살표를 눌러 등록해 주세요');
+  await page.waitForTimeout(700);
+  await page.getByText('아직 안 했어요').waitFor();
+  await page.locator('#send').click();
+  await page.getByText('✓ 완료했어요').waitFor();
+});
+
 await test('빠진 항목이 있으면 완성이라고 하지 않고 그 자리로 데려간다', async () => {
   const { page, click, title } = await open('missing');
   await click('처음이에요');
