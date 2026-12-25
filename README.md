@@ -77,9 +77,19 @@
 
 ## 설치
 
-빌드 없이 바로 쓸 수 있습니다. PC의 크롬이나 엣지가 필요합니다.
+PC의 크롬이나 엣지가 필요합니다.
 
-### 1. 파일 받기
+### Chrome 웹 스토어에서 설치하기 (추천)
+
+1. **[Chrome 웹 스토어](https://chromewebstore.google.com/detail/baihjkijojgcjepnjelekmklmmgkmbdg)** 에서 **Chrome에 추가**를 누릅니다.
+2. 열려 있던 제타 탭을 새로고침합니다.
+3. PC 웹의 제타에서 스토리챗 플롯을 새로 만들면 길잡이가 나타납니다.
+
+### 파일로 설치하기
+
+스토어를 쓰지 않고 직접 추가하는 방법입니다. 빌드는 필요 없습니다.
+
+#### 1. 파일 받기
 
 **[최신 버전 받기](https://github.com/JuHyeong424/zeta-first-plot/releases/latest)** 를 눌러 Assets에 있는 `zeta-first-plot-v버전.zip`을 내려받고 압축을 풉니다.
 
@@ -89,7 +99,7 @@
 git clone https://github.com/JuHyeong424/zeta-first-plot.git
 ```
 
-### 2. 브라우저에 추가하기
+#### 2. 브라우저에 추가하기
 
 1. 주소창에 `chrome://extensions`를 입력합니다. 엣지는 `edge://extensions`입니다.
 2. **개발자 모드**를 켭니다.
@@ -99,9 +109,9 @@ git clone https://github.com/JuHyeong424/zeta-first-plot.git
 
 고른 폴더를 지우거나 옮기면 확장이 작동하지 않습니다.
 
-### 새 버전으로 바꾸기
+#### 새 버전으로 바꾸기
 
-새 파일을 받아 기존 폴더에 덮어쓰고, 확장 프로그램 페이지에서 새로고침(↻)을 누른 뒤 제타 탭도 새로고침합니다.
+스토어에서 설치했다면 자동으로 업데이트됩니다. 파일로 설치했다면 새 파일을 받아 기존 폴더에 덮어쓰고, 확장 프로그램 페이지에서 새로고침(↻)을 누른 뒤 제타 탭도 새로고침합니다.
 
 ## 사용법
 
